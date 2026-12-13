@@ -192,12 +192,12 @@ class InferenceService:
         file_name: str = "upload.csv",
         file_size_bytes: int = 0,
     ) -> Dict[str, Any]:
-        if not self.ensure_model_loaded(model_id):
-            raise RuntimeError(f"Model '{model_id}' is not loaded. Train models first.")
-
         validation = self.validate_upload(model_id, df, known_zones, file_name, file_size_bytes)
         if not validation["is_valid"]:
             raise ValueError("; ".join(validation["errors"]))
+
+        if not self.ensure_model_loaded(model_id):
+            raise RuntimeError(f"Model '{model_id}' is not loaded. Train models first.")
 
         norm_df = normalize_uploaded_dataframe(df)
         drift_report = self.check_drift(model_id, norm_df)

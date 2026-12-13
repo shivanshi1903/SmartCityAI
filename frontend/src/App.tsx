@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { API_BASE_URL } from "./api/client";
 import { Layout } from "./components/Layout";
 import { AIAnalystPage } from "./pages/AIAnalystPage";
 import { AnomalyCenterPage } from "./pages/AnomalyCenterPage";
@@ -16,13 +17,20 @@ import { ZoneIntelligencePage } from "./pages/ZoneIntelligencePage";
 
 export const App: React.FC = () => {
   useEffect(() => {
-  const checkHealth = async () => {
-    const response = await fetch(`${API_BASE_URL}/api/health`);
-    const data = await response.json();
-    console.log(data);
-  };
-  checkHealth();
-}, []);
+    const checkHealth = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/health`);
+        if (response.ok) {
+          const data = await response.json();
+          console.log("SmartCity AI Health:", data);
+        }
+      } catch (err) {
+        console.warn("Health check skipped:", err);
+      }
+    };
+    checkHealth();
+  }, []);
+
   return (
     <BrowserRouter>
       <Routes>

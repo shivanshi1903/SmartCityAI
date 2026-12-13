@@ -1,0 +1,8 @@
+frontend/
+venv/
+infra/
+data/raw/
+**/__pycache__/
+**/*.pyc
+*.log
+.git/

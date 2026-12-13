@@ -6,7 +6,7 @@ export interface AuthUser {
   auth_provider: string;
 }
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
 const API_BASE = `${API_BASE_URL}/api`;
 
 function getHeaders(extra: Record<string, string> = {}): Record<string, string> {

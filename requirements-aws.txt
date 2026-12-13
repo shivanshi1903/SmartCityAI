@@ -1,0 +1,2 @@
+# Optional AWS SDK dependencies (S3, SageMaker, Bedrock, CloudWatch)
+boto3>=1.35.0

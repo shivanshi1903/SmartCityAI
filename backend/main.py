@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,15 +16,18 @@ from backend.services.db_seed import ensure_default_user, sync_datasets_and_zone
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_db()
-    inference_service.load_metadata()
-    db = SessionLocal()
     try:
-        ensure_default_user(db)
-        sync_datasets_and_zones(db)
-        sync_models_to_db(db)
-    finally:
-        db.close()
+        init_db()
+        inference_service.load_metadata()
+        db = SessionLocal()
+        try:
+            ensure_default_user(db)
+            sync_datasets_and_zones(db)
+            sync_models_to_db(db)
+        finally:
+            db.close()
+    except Exception as exc:
+        print(f"[SmartCity AI] Startup warning: {exc}", flush=True)
     yield
 
 
@@ -37,7 +39,14 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://frontend-dub4c460f-shivanshiwingsfly-9862.vercel.app",
+        "https://smartcityai-two.vercel.app",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:8000",
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -55,6 +64,7 @@ def health():
     return {
         "status": "ok",
         "app": settings.app_name,
+        "environment": settings.environment,
         "database_engine": "postgresql" if settings.is_postgres else "sqlite",
         "models_loaded": {mid: inference_service.is_ready(mid) for mid in ["traffic", "air_quality", "energy", "anomaly"]},
     }
@@ -74,3 +84,13 @@ if FRONTEND_DIST.exists():
         if full_path and target.is_file():
             return FileResponse(str(target))
         return FileResponse(str(FRONTEND_DIST / "index.html"))
+else:
+    @app.get("/")
+    def root_info():
+        return {
+            "app": settings.app_name,
+            "status": "ok",
+            "frontend_url": "https://frontend-dub4c460f-shivanshiwingsfly-9862.vercel.app/",
+            "health": "/api/health",
+            "docs": "/docs",
+        }
