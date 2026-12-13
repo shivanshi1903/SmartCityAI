@@ -1,0 +1,44 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #040814;
+    color: #e2e8f0;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.urban-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.11), transparent 36%),
+    linear-gradient(to right, rgba(30, 58, 138, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 138, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(12, 23, 51, 0.86), rgba(8, 16, 36, 0.92));
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  box-shadow: 0 10px 32px rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #081024;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
