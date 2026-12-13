@@ -15,6 +15,14 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { ZoneIntelligencePage } from "./pages/ZoneIntelligencePage";
 
 export const App: React.FC = () => {
+  useEffect(() => {
+  const checkHealth = async () => {
+    const response = await fetch(`${API_BASE_URL}/api/health`);
+    const data = await response.json();
+    console.log(data);
+  };
+  checkHealth();
+}, []);
   return (
     <BrowserRouter>
       <Routes>
