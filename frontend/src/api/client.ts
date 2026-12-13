@@ -6,7 +6,8 @@ export interface AuthUser {
   auth_provider: string;
 }
 
-const API_BASE = "/api";
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+const API_BASE = `${API_BASE_URL}/api`;
 
 function getHeaders(extra: Record<string, string> = {}): Record<string, string> {
   const token = localStorage.getItem("smartcity_token");
